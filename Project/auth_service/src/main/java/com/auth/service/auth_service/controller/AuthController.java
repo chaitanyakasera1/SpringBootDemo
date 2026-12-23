@@ -1,5 +1,6 @@
 package com.auth.service.auth_service.controller;
 
+import com.auth.service.auth_service.dto.AuthResponse;
 import com.auth.service.auth_service.dto.LoginRequest;
 import com.auth.service.auth_service.dto.MessageResponse;
 import com.auth.service.auth_service.dto.RegisterRequest;
@@ -30,7 +31,7 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<MessageResponse> login(@Valid @RequestBody LoginRequest request){
+    public ResponseEntity<AuthResponse> login(@Valid @RequestBody LoginRequest request){
         return ResponseEntity.ok(authService.loginUser(request));
         // Q. what is this ok status, will this status give 200 only?
     }
