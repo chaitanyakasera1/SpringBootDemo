@@ -1,10 +1,12 @@
 package com.auth.service.auth_service.controller;
 
+import com.auth.service.auth_service.dto.LoginRequest;
 import com.auth.service.auth_service.dto.MessageResponse;
 import com.auth.service.auth_service.dto.RegisterRequest;
 import com.auth.service.auth_service.service.AuthService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.apache.coyote.Response;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -25,5 +27,11 @@ public class AuthController {
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(response);
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<MessageResponse> login(@Valid @RequestBody LoginRequest request){
+        return ResponseEntity.ok(authService.loginUser(request));
+        // Q. what is this ok status, will this status give 200 only?
     }
 }
